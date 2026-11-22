@@ -1,0 +1,17 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dh-route
+spec:
+  parentRefs:
+  - name: eg
+  rules:
+  - backendRefs:
+    - name: dh-v1
+      port: 8000
+    filters:
+    - type: RequestMirror
+      requestMirror:
+        backendRef:
+          name: dh-v2
+          port: 8000

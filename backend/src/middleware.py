@@ -73,6 +73,7 @@ class JWTMiddleware(BaseHTTPMiddleware):
         "/health/ready",
         "/metrics",
         "/demo/work",
+        "/version",
     )
 
     async def dispatch(self, request, call_next):

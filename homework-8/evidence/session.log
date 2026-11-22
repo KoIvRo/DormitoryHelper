@@ -1,0 +1,675 @@
+
+[2026-11-23T01:19:39+10:00] Gateway and deployments
+gatewayclass.gateway.networking.k8s.io/eg unchanged
+gateway.gateway.networking.k8s.io/eg configured
+deployment.apps/dh-v1 unchanged
+service/dh-v1 unchanged
+deployment.apps/dh-v2 unchanged
+service/dh-v2 unchanged
+deployment "dh-v1" successfully rolled out
+deployment "dh-v2" successfully rolled out
+NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+dh-v1-64c448c77d-9xn9k   1/1     Running   0          2m35s   10.244.0.19   minikube   <none>           <none>
+dh-v1-64c448c77d-tnk7l   1/1     Running   0          2m35s   10.244.0.18   minikube   <none>           <none>
+dh-v2-58648445c5-4d5m5   1/1     Running   0          2m35s   10.244.0.21   minikube   <none>           <none>
+dh-v2-58648445c5-6scqz   1/1     Running   0          2m35s   10.244.0.20   minikube   <none>           <none>
+
+[2026-11-23T01:19:40+10:00] Gateway service: service/envoy-default-eg-e41e7b31
+
+[2026-11-23T01:19:45+10:00] ROLLING
+deployment.apps/dh-rolling configured
+service/dh-rolling unchanged
+Waiting for deployment "dh-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dh-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dh-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dh-rolling" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "dh-rolling" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "dh-rolling" rollout to finish: 1 old replicas are pending termination...
+deployment "dh-rolling" successfully rolled out
+
+[2026-11-23T01:19:58+10:00] kubectl apply -f homework-8/strategies/rolling.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:02+10:00] PROBE rolling-before requests=20 group=
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+COUNTS {'v1': 20}
+deployment.apps/dh-rolling configured
+service/dh-rolling unchanged
+
+[2026-11-23T01:20:03+10:00] PROBE rolling-during requests=100 group=
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-gt6bw"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v1","pod":"dh-rolling-f477bb7bf-d7q2p"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+COUNTS {'v1': 50, 'v2': 50}
+deployment "dh-rolling" successfully rolled out
+
+[2026-11-23T01:20:24+10:00] PROBE rolling-after requests=20 group=
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-cdwz5"}
+{"version":"v2","pod":"dh-rolling-56bb76bdbf-j4nrc"}
+COUNTS {'v2': 20}
+
+[2026-11-23T01:20:24+10:00] BLUE GREEN
+
+[2026-11-23T01:20:24+10:00] kubectl apply -f homework-8/strategies/green.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:29+10:00] PROBE blue-green-before requests=20 group=
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+COUNTS {'v1': 20}
+
+[2026-11-23T01:20:29+10:00] kubectl apply -f homework-8/strategies/blue.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:33+10:00] PROBE blue-green-switch requests=20 group=
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+COUNTS {'v2': 20}
+
+[2026-11-23T01:20:33+10:00] kubectl apply -f homework-8/strategies/green.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:38+10:00] PROBE blue-green-rollback requests=20 group=
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+COUNTS {'v1': 20}
+
+[2026-11-23T01:20:38+10:00] CANARY
+
+[2026-11-23T01:20:38+10:00] kubectl apply -f homework-8/strategies/canary-90-10.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:42+10:00] PROBE canary-90-10 requests=100 group=
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+COUNTS {'v1': 89, 'v2': 11}
+
+[2026-11-23T01:20:43+10:00] kubectl apply -f homework-8/strategies/canary-50-50.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:47+10:00] PROBE canary-50-50 requests=100 group=
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+COUNTS {'v2': 49, 'v1': 51}
+
+[2026-11-23T01:20:48+10:00] kubectl apply -f homework-8/strategies/canary-0-100.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:52+10:00] PROBE canary-0-100 requests=100 group=
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+COUNTS {'v2': 100}
+
+[2026-11-23T01:20:53+10:00] A/B
+
+[2026-11-23T01:20:53+10:00] kubectl apply -f homework-8/strategies/ab.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:20:58+10:00] PROBE ab-default requests=20 group=
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+COUNTS {'v1': 20}
+
+[2026-11-23T01:20:58+10:00] PROBE ab-beta requests=20 group=beta
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-4d5m5"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+{"version":"v2","pod":"dh-v2-58648445c5-6scqz"}
+COUNTS {'v2': 20}
+
+[2026-11-23T01:20:58+10:00] SHADOW
+
+[2026-11-23T01:20:58+10:00] kubectl apply -f homework-8/strategies/shadow.yaml
+httproute.gateway.networking.k8s.io/dh-route configured
+True
+
+[2026-11-23T01:21:02+10:00] PROBE shadow-responses requests=20 group=
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+{"version":"v1","pod":"dh-v1-64c448c77d-tnk7l"}
+{"version":"v1","pod":"dh-v1-64c448c77d-9xn9k"}
+COUNTS {'v1': 20}
+
+[2026-11-23T01:21:03+10:00] shadow v2 log lines before=609 after=629
+
+[2026-11-23T01:21:03+10:00] DONE

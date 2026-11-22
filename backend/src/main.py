@@ -1,4 +1,5 @@
 import os
+import socket
 from fastapi import FastAPI
 from routes.auth import auth_router
 from routes.user import user_router
@@ -12,6 +13,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 configure_logging()
 app = FastAPI()
+
+@app.get("/version", include_in_schema=False)
+def version():
+    return {"version": os.getenv("APP_VERSION", "dev"), "pod": socket.gethostname()}
 
 app.add_middleware(JWTMiddleware)
 app.add_middleware(

@@ -3,7 +3,12 @@ kind: Deployment
 metadata:
   name: dormitory-helper-backend
 spec:
-  replicas: 1
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: dormitory-helper-backend
@@ -52,6 +57,8 @@ spec:
             - secretRef:
                 name: dormitory-helper-secret
           env:
+            - name: APP_VERSION
+              value: "v1"
             - name: SLI_DEMO_ENABLED
               value: "true"
             - name: SLI_DEMO_DELAY_SECONDS

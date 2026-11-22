@@ -1,0 +1,56 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"dh-route","namespace":"default"},"spec":{"parentRefs":[{"name":"eg"}],"rules":[{"backendRefs":[{"name":"dh-v1","port":8000}],"filters":[{"requestMirror":{"backendRef":{"name":"dh-v2","port":8000}},"type":"RequestMirror"}]}]}}
+  creationTimestamp: "2026-11-22T15:17:24Z"
+  generation: 18
+  name: dh-route
+  namespace: default
+  resourceVersion: "51679"
+  uid: 2c33ed0d-334d-40da-aaa4-8690cbb5e82a
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: eg
+  rules:
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: dh-v1
+      port: 8000
+      weight: 1
+    filters:
+    - requestMirror:
+        backendRef:
+          group: ""
+          kind: Service
+          name: dh-v2
+          port: 8000
+      type: RequestMirror
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+status:
+  parents:
+  - conditions:
+    - lastTransitionTime: "2026-11-22T15:20:58Z"
+      message: Route is accepted
+      observedGeneration: 18
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-11-22T15:20:58Z"
+      message: Resolved all the Object references for the Route
+      observedGeneration: 18
+      reason: ResolvedRefs
+      status: "True"
+      type: ResolvedRefs
+    controllerName: gateway.envoyproxy.io/gatewayclass-controller
+    parentRef:
+      group: gateway.networking.k8s.io
+      kind: Gateway
+      name: eg

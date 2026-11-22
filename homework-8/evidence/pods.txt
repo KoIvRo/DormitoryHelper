@@ -1,0 +1,5 @@
+NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+dh-v1-64c448c77d-9xn9k   1/1     Running   0          3m58s   10.244.0.19   minikube   <none>           <none>
+dh-v1-64c448c77d-tnk7l   1/1     Running   0          3m58s   10.244.0.18   minikube   <none>           <none>
+dh-v2-58648445c5-4d5m5   1/1     Running   0          3m58s   10.244.0.21   minikube   <none>           <none>
+dh-v2-58648445c5-6scqz   1/1     Running   0          3m58s   10.244.0.20   minikube   <none>           <none>
